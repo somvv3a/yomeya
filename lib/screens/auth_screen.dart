@@ -105,16 +105,17 @@ class _AuthScreenState extends State<AuthScreen> {
               padding: const EdgeInsets.fromLTRB(
                   YSpace.xl, 0, YSpace.xl, YSpace.xxl),
               children: [
-                const BrandMark(size: 56),
+                Center(child: BrandMark(size: 64)),
                 const SizedBox(height: YSpace.l),
                 Text(_signUp ? 'اعمل حساب في دقيقة' : 'أهلاً بيك في يومية',
-                    style: YText.display),
+                    style: YText.display, textAlign: TextAlign.center),
                 const SizedBox(height: YSpace.xs),
                 Text(
                   _signUp
                       ? 'الحساب بيفتحلك تنشر شغلانة، تقدم على شغل، وتاخد تقييم.'
                       : 'ادخل عشان تنشر شغلانة أو تقدم على شغل قريب منك.',
                   style: YText.body.copyWith(color: YColors.muted),
+                  textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: YSpace.xl),
                 if (_signUp) ...[

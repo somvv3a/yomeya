@@ -268,7 +268,8 @@ class JobCard extends StatelessWidget {
                         [job.area, if (job.distanceKm != null) formatDistanceShort(job.distanceKm)].join(' • ')),
                     _meta(Icons.event_rounded, job.dateLabel),
                     if (job.workersNeeded > 1)
-                      _meta(Icons.groups_rounded, 'محتاج ${job.workersNeeded} عمال'),
+                      _meta(Icons.groups_rounded,
+                          job.workersNeeded == 1 ? 'محتاج عامل' : 'محتاج ${job.workersNeeded} عمال'),
                   ],
                 ),
                 const SizedBox(height: YSpace.m),

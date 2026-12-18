@@ -178,8 +178,11 @@ class _JobDetailsScreenState extends State<JobDetailsScreen> {
                     _heroMeta(Icons.event_rounded, job.dateLabel),
                     _heroMeta(Icons.place_rounded,
                         '${job.area}${job.distanceKm != null ? ' • ${formatDistanceShort(job.distanceKm)}' : ''}'),
-                    _heroMeta(Icons.groups_rounded,
-                        'محتاج ${job.workersNeeded} ${job.workersNeeded > 1 ? 'عمال' : 'عامل'}'),
+                    _heroMeta(
+                        Icons.groups_rounded,
+                        job.workersNeeded == 1
+                            ? 'محتاج عامل واحد'
+                            : 'محتاج ${job.workersNeeded} عمال'),
                   ],
                 ),
               ],
