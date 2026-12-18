@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="يومية — سوق شغل اليوم في مصر. صاحب الشغل ينشر شغلانة في دقيقة، والصنايعي يلاقي شغل قريب منه بأجر واضح وتقييمات حقيقية.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0E5B4C">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="يومية">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>يومية — شغل اليوم في مصر</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #0E5B4C;
+      font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(180deg, #0E5B4C 0%, #093F35 100%);
+      color: #fff;
+      z-index: 10;
+    }
+    #splash .mark { width: 84px; height: 84px; }
+    #splash .name { font-size: 30px; font-weight: 800; letter-spacing: 0; }
+    #splash .tag { font-size: 14px; color: rgba(255,255,255,.72); }
+    #splash .bar {
+      margin-top: 18px;
+      width: 120px;
+      height: 3px;
+      border-radius: 3px;
+      background: rgba(255,255,255,.18);
+      overflow: hidden;
+    }
+    #splash .bar span {
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: 3px;
+      background: #E09B2D;
+      animation: slide 1.2s ease-in-out infinite;
+    }
+    @keyframes slide {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(260%); }
+    }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+      <rect x="0" y="0" width="100" height="100" rx="24" fill="#0E5B4C"/>
+      <circle cx="50" cy="42" r="17" fill="#E09B2D"/>
+      <rect x="27" y="60" width="46" height="7.5" rx="3.75" fill="#ffffff"/>
+      <rect x="37" y="74" width="26" height="4.5" rx="2.25" fill="#ffffff" opacity="0.45"/>
+    </svg>
+    <div class="name">يومية</div>
+    <div class="tag">شغل اليوم في مصر</div>
+    <div class="bar"><span></span></div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash');
+      if (s) s.remove();
+    });
+    setTimeout(function () {
+      var s = document.getElementById('splash');
+      if (s) s.style.transition = 'opacity .4s', s.style.opacity = '0';
+      setTimeout(function () { if (s && s.parentNode) s.parentNode.removeChild(s); }, 600);
+    }, 12000);
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
