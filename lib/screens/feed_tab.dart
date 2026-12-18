@@ -65,7 +65,7 @@ class FeedTab extends StatelessWidget {
           else ...[
             if (mine.isNotEmpty) ...[
               _GroupLabel(
-                  text: 'في ${state.governorate} — ${mine.length} شغلانة'),
+                  text: 'في ${state.governorate} — ${arabicCount(mine.length, 'شغلانة', 'شغلانتين', 'شغلانات', 'شغلانة')}'),
               for (final job in mine)
                 JobCard(
                   job: job,
@@ -99,7 +99,7 @@ class FeedTab extends StatelessWidget {
   String _subtitle(AppState state, int count) {
     if (state.jobsLoading && state.jobs.isEmpty) return 'بنجيب الشغلانات...';
     if (count == 0) return 'لسه مفيش شغل نازل في محافظتك';
-    return '$count شغلانة متاحة قريب منك';
+    return '${arabicCount(count, 'شغلانة متاحة', 'شغلانتين متاحتين', 'شغلانات متاحة', 'شغلانة متاحة')} قريب منك';
   }
 }
 

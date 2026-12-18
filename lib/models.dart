@@ -269,11 +269,25 @@ String arabicDateShort(DateTime d) => '${d.day} ${_months[d.month - 1]} ${d.year
 
 String timeAgo(DateTime d) {
   final diff = DateTime.now().difference(d);
-  if (diff.inMinutes < 1) return 'دلوقتي';
-  if (diff.inMinutes < 60) return 'من ${diff.inMinutes} دقيقة';
-  if (diff.inHours < 24) return 'من ${diff.inHours} ساعة';
-  if (diff.inDays < 30) return 'من ${diff.inDays} يوم';
+  if (diff.inMinutes < 1) return 'لسه دلوقتي';
+  if (diff.inMinutes < 60) return 'قبل ${diff.inMinutes} دقيقة';
+  if (diff.inHours < 24) {
+    final h = diff.inHours;
+    return h == 1 ? 'قبل ساعة' : h == 2 ? 'قبل ساعتين' : 'قبل $h ساعات';
+  }
+  if (diff.inDays < 30) {
+    final d2 = diff.inDays;
+    return d2 == 1 ? 'قبل يوم' : d2 == 2 ? 'قبل يومين' : 'قبل $d2 أيام';
+  }
   return arabicDateShort(d);
+}
+
+/// Arabic plural for 1 / 2 / 3-10 / 11+ counts.
+String arabicCount(int n, String one, String two, String few, String many) {
+  if (n == 1) return one;
+  if (n == 2) return two;
+  if (n >= 3 && n <= 10) return '$n $few';
+  return '$n $many';
 }
 
 class MyApplication {

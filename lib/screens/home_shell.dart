@@ -72,7 +72,7 @@ class _HomeShellState extends State<HomeShell> {
                   ),
                 ),
           floatingActionButtonLocation:
-              FloatingActionButtonLocation.centerFloat,
+              FloatingActionButtonLocation.endFloat,
           bottomNavigationBar: NavigationBarTheme(
             data: NavigationBarThemeData(
               backgroundColor: YColors.card,
